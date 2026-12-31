@@ -23,6 +23,12 @@ void digit_down(digit_state_t *d)
     }
 }
 
+void digit_set(digit_state_t *d, uint8_t value)
+{
+    if (value > DIGIT_MAX) value = DIGIT_MAX;
+    d->digit = value;
+}
+
 uint8_t digit_value(const digit_state_t *d)
 {
     return d->digit;

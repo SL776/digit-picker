@@ -1,4 +1,4 @@
-// main/digit_app.h —— 翻数字应用:串起模型、按键和界面。
+// main/digit_app.h —— 翻数字应用:串起模型、按键、链路和界面。
 #pragma once
 
 #include "bsp_button.h"

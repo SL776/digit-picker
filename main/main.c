@@ -1,4 +1,4 @@
-// main/main.c —— 翻数字单机应用启动入口。
+// main/main.c —— 双机联机翻数字应用启动入口。
 #include "bsp_i2c.h"
 #include "bsp_display.h"
 #include "bsp_battery.h"

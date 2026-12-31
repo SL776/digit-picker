@@ -10,4 +10,8 @@ echo "== digit model =="
 $CC $CFLAGS tests/test_digit_model.c main/digit_model.c -o /tmp/digit_test_model
 /tmp/digit_test_model
 
+echo "== digit proto =="
+$CC $CFLAGS tests/test_digit_proto.c main/digit_proto.c -o /tmp/digit_test_proto
+/tmp/digit_test_proto
+
 echo "all host tests passed"

@@ -40,6 +40,12 @@ int main(void)
     for (int i = 0; i < 10; i++) digit_down(&d);
     check(digit_value(&d) == 0, "ten downs cycle back to 0");
 
+    digit_init(&d);
+    digit_set(&d, 6);
+    check(digit_value(&d) == 6, "remote digit set");
+    digit_set(&d, 99);
+    check(digit_value(&d) == 9, "oversize remote digit clamped to 9");
+
     if (failures) {
         printf("%d checks failed\n", failures);
         return 1;
