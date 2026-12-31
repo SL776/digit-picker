@@ -12,13 +12,12 @@ run_static_checks() {
     echo "Static checks: PASS"
 }
 
-run_firmware_checks() {
+run_firmware_checks() (
     if ! command -v idf.py >/dev/null 2>&1; then
         echo "ERROR: idf.py is not available; activate ESP-IDF 5.5.3 first." >&2
         return 1
     fi
 
-    local validation_build_dir
     validation_build_dir="$(mktemp -d /tmp/digit-picker-firmware.XXXXXX)"
     trap 'case "${validation_build_dir}" in /tmp/digit-picker-firmware.*) rm -rf -- "${validation_build_dir}" ;; esac' EXIT
 
@@ -35,7 +34,7 @@ run_firmware_checks() {
         "${validation_build_dir}/FoloToy-AI-Passport-full.bin" \
         "${repo_root}/build/FoloToy-AI-Passport-full.bin"
     echo "Firmware build: PASS"
-}
+)
 
 case "${mode}" in
     --all)
